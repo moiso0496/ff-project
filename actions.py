@@ -1,8 +1,9 @@
 import menu
 
 
-def add_list (total_info, info_students):
+def add_list(total_info, info_students):
     total_info.append(info_students)
+    return total_info
 
 def valid_note(note):
     while True:
@@ -12,7 +13,6 @@ def valid_note(note):
             return False
         except ValueError:
             print('ingrese un numero válido')
-            
             
 def valid_code (code):
     while True:
@@ -25,7 +25,6 @@ def calc_prom (spanish, english, social, science):
     return prom / 4
 
 def show_students(total_info):
-
         if not total_info:
             print("No hay estudiantes ingresados")
             return
@@ -35,7 +34,6 @@ def show_students(total_info):
             for k, v in est.items():
                 print(f"{k.capitalize()}: {v}")
 
-            
 def show_3_top (total_info):
         if len(total_info) < 1:
             print("No hay estudiantes suficientes para mostrar el top 3.")
@@ -46,7 +44,6 @@ def show_3_top (total_info):
             print(f"{i}. {est['name']} - prom: {est['prom_total']:.2f}")
 
 def show_general_prom (total_info):
-
         if not total_info:
             print("No hay estudiantes para calcular el promedio general.")
             return
@@ -54,12 +51,8 @@ def show_general_prom (total_info):
         prom = total / len(total_info)
         print(f"Promedio general de todos los estudiantes: {prom:.2f}")
 
-
-
-def Info_estudiantes ():
-        total_info = []
+def Info_estudiantes (total_info):
         quantity = int(input("Ingrese la cantidad de estudiantes\n"))
-        print(quantity)
         for i in range (quantity):
             print(f"\nIngrese el estudiante # {i+1}")
             while True:
@@ -71,12 +64,8 @@ def Info_estudiantes ():
                         break  
                 except ValueError:
                     print("Debe ingresar un número válido.")
-                
-
 
             name = input("Ingrese el nombre del estudiante\n")
-
-
             section = input("Ingrese su seccion\n")
 
             try:
@@ -101,7 +90,6 @@ def Info_estudiantes ():
                 print("Ingrese nuevamente las notas")
                 
             prom_total = int(calc_prom(spanish, english, social, science))
-        
 
             info_students = {
                     "name": name,
@@ -113,8 +101,9 @@ def Info_estudiantes ():
                     "prom_total": prom_total
 
             }
-            add_list(total_info,info_students)
             print(info_students)
             print (total_info)
+            total_info = add_list(total_info,info_students)
+        return total_info
 
             

@@ -3,7 +3,8 @@ import data
 
 
 
-def menu (total_info):
+def menu():
+    total_info = []
     while True:
         print('1. Ingresar nuevo estudiante')
         print('2. Ver estudiantes')
@@ -17,7 +18,7 @@ def menu (total_info):
         option = input('\nElige una de las opciones\n >')
 
         if option == '1' :
-            actions.Info_estudiantes()
+            total_info = actions.Info_estudiantes(total_info)
             
         elif option == '2' :
             actions.show_students(total_info)
@@ -32,11 +33,10 @@ def menu (total_info):
             print(result)
         
         elif option == '5' :
-            data.export_csv()
-
+            data.export_csv(total_info)
 
         elif option == '6' :
-            data.import_file()
+            total_info = data.import_file()
 
         elif option == '7' :
             print("Muchas gracias")
